@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cálculo de Notas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="number"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .bimestre {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .bimestre h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .results {
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .results h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .result-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        
+        .result-section h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+        
+        .result-item:not(:last-child) {
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .result-label {
+            font-weight: 600;
+        }
+        
+        .result-value {
+            font-weight: 600;
+        }
+        
+        .final-result {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+        }
+        
+        .aprovado {
+            color: #27ae60;
+        }
+        
+        .reprovado {
+            color: #e74c3c;
+        }
+        
+        .recuperacao {
+            color: #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema Escolar - Cálculo de Notas</h1>
+        
+        <div class="form-group">
+            <p>Insira as 8 notas anuais do aluno (2 por bimestre):</p>
+        </div>
+        
+        <form id="notasForm">
+            <div class="bimestre">
+                <h3>1º Bimestre</h3>
+                <div class="form-group">
+                    <label for="nota1b1">Nota 1:</label>
+                    <input type="number" id="nota1b1" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="nota2b1">Nota 2:</label>
+                    <input type="number" id="nota2b1" min="0" max="10" step="0.1" required>
+                </div>
+            </div>
+            
+            <div class="bimestre">
+                <h3>2º Bimestre</h3>
+                <div class="form-group">
+                    <label for="nota1b2">Nota 1:</label>
+                    <input type="number" id="nota1b2" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="nota2b2">Nota 2:</label>
+                    <input type="number" id="nota2b2" min="0" max="10" step="0.1" required>
+                </div>
+            </div>
+            
+            <div class="bimestre">
+                <h3>3º Bimestre</h3>
+                <div class="form-group">
+                    <label for="nota1b3">Nota 1:</label>
+                    <input type="number" id="nota1b3" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="nota2b3">Nota 2:</label>
+                    <input type="number" id="nota2b3" min="0" max="10" step="0.1" required>
+                </div>
+            </div>
+            
+            <div class="bimestre">
+                <h3>4º Bimestre</h3>
+                <div class="form-group">
+                    <label for="nota1b4">Nota 1:</label>
+                    <input type="number" id="nota1b4" min="0" max="10" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="nota2b4">Nota 2:</label>
+                    <input type="number" id="nota2b4" min="0" max="10" step="0.1" required>
+                </div>
+            </div>
+            
+            <button type="submit">Calcular Médias</button>
+        </form>
+        
+        <div id="results" class="results">
+            <h2>Resultados</h2>
+            
+            <div class="result-section">
+                <h3>Médias Bimestrais</h3>
+                <div class="result-item">
+                    <span class="result-label">1º Bimestre:</span>
+                    <span class="result-value" id="mediaB1">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">2º Bimestre:</span>
+                    <span class="result-value" id="mediaB2">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">3º Bimestre:</span>
+                    <span class="result-value" id="mediaB3">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">4º Bimestre:</span>
+                    <span class="result-value" id="mediaB4">-</span>
+                </div>
+            </div>
+            
+            <div class="result-section">
+                <h3>Médias Semestrais</h3>
+                <div class="result-item">
+                    <span class="result-label">1º Semestre:</span>
+                    <span class="result-value" id="mediaS1">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">2º Semestre:</span>
+                    <span class="result-value" id="mediaS2">-</span>
+                </div>
+            </div>
+            
+            <div class="result-section final-result">
+                <h3>Média Final e Situação</h3>
+                <div class="result-item">
+                    <span class="result-label">Média Anual:</span>
+                    <span class="result-value" id="mediaFinal">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Situação:</span>
+                    <span class="result-value" id="situacao">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('notasForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Coletar as notas do formulário
+            const notas = {
+                b1: [
+                    parseFloat(document.getElementById('nota1b1').value),
+                    parseFloat(document.getElementById('nota2b1').value)
+                ],
+                b2: [
+                    parseFloat(document.getElementById('nota1b2').value),
+                    parseFloat(document.getElementById('nota2b2').value)
+                ],
+                b3: [
+                    parseFloat(document.getElementById('nota1b3').value),
+                    parseFloat(document.getElementById('nota2b3').value)
+                ],
+                b4: [
+                    parseFloat(document.getElementById('nota1b4').value),
+                    parseFloat(document.getElementById('nota2b4').value)
+                ]
+            };
+            
+            // Calcular médias bimestrais
+            const mediaB1 = calcularMedia(notas.b1);
+            const mediaB2 = calcularMedia(notas.b2);
+            const mediaB3 = calcularMedia(notas.b3);
+            const mediaB4 = calcularMedia(notas.b4);
+            
+            // Calcular médias semestrais
+            const mediaS1 = calcularMedia([mediaB1, mediaB2]);
+            const mediaS2 = calcularMedia([mediaB3, mediaB4]);
+            
+            // Calcular média final
+            const mediaFinal = calcularMedia([mediaS1, mediaS2]);
+            
+            // Determinar situação
+            const situacao = determinarSituacao(mediaFinal);
+            
+            // Exibir resultados
+            document.getElementById('mediaB1').textContent = mediaB1.toFixed(2);
+            document.getElementById('mediaB2').textContent = mediaB2.toFixed(2);
+            document.getElementById('mediaB3').textContent = mediaB3.toFixed(2);
+            document.getElementById('mediaB4').textContent = mediaB4.toFixed(2);
+            
+            document.getElementById('mediaS1').textContent = mediaS1.toFixed(2);
+            document.getElementById('mediaS2').textContent = mediaS2.toFixed(2);
+            
+            document.getElementById('mediaFinal').textContent = mediaFinal.toFixed(2);
+            
+            const situacaoElement = document.getElementById('situacao');
+            situacaoElement.textContent = situacao.texto;
+            situacaoElement.className = 'result-value ' + situacao.classe;
+            
+            // Mostrar resultados
+            document.getElementById('results').style.display = 'block';
+        });
+        
+        function calcularMedia(notas) {
+            const soma = notas.reduce((total, nota) => total + nota, 0);
+            return soma / notas.length;
+        }
+        
+        function determinarSituacao(media) {
+            if (media >= 7) {
+                return { texto: 'APROVADO', classe: 'aprovado' };
+            } else if (media >= 5) {
+                return { texto: 'RECUPERAÇÃO', classe: 'recuperacao' };
+            } else {
+                return { texto: 'REPROVADO', classe: 'reprovado' };
+            }
+        }
+    </script>
+</body>
+</html>
